@@ -1,0 +1,71 @@
+import type { QuestionItem } from "@/entities/question/api/types";
+import { useState } from "react";
+import DOMPurify from "dompurify";
+import elipse from "@/shared/assets/icon/ellipse 3558.svg";
+import chevronDownIcon from "@/shared/assets/icon/vectorDawn.svg";
+
+import { QuestiionBadge } from "@/entities/question/ui/QuestiionBadge";
+import { QuestionPopover } from "@/entities/question/ui/QuestionPopover";
+
+type QustionItemProps = {
+  question: QuestionItem;
+};
+
+export function QuestionItem({ question }: QustionItemProps) {
+  const [isOpen, setIsOpen] = useState(false);
+  const sanitizedAnswer = DOMPurify.sanitize(question.shortAnswer ?? "");
+  const handleToggleQuestion = () => setIsOpen((prev) => !prev);
+
+  return (
+    <div className="w-full flex-col rounded-lg border-b border-[#E8E8E8] py-4 px-6 shadow-[0_4px_10px_0_#6A63761A]">
+      <div className="flex items-center justify-between ">
+        <div className="w-full flex gap-1 items-center">
+          <img src={elipse} alt="ellipse" className="w-2 h-2 " />
+          <p className="text-xl leading-[1.2]">{question.title}</p>
+        </div>
+
+        <button
+          onClick={handleToggleQuestion}
+          className="w-6 h-6 cursor-pointer"
+        >
+          <img
+            src={chevronDownIcon}
+            alt="vector"
+            className={`w-4 h-auto transition-transform 
+                duration-350 ${isOpen ? "rotate-180" : "raotate-0 "}`}
+          />
+        </button>
+      </div>
+
+      <div
+        className={`grid transition-[grid-template-rows] duration-350 ease-in-out ${
+          isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+        }`}
+      >
+        <div className=" min-h-0 overflow-hidden w-full flex flex-col  gap-6 mt-6 ">
+          <div className="w-full flex justify-between">
+            <div className="flex items-center  gap-2.5">
+              <QuestiionBadge label="Рейтинг" value={question.rate} />
+              <QuestiionBadge label="Сложность" value={question.complexity} />
+            </div>
+
+            <QuestionPopover id={question.id} />
+          </div>
+          <div className="flex flex-col gap-6">
+            {question.imageSrc && (
+              <img
+                src={question.imageSrc}
+                alt="imgQuestion"
+                className="w-full rounded-2xl"
+              />
+            )}
+            <div
+              className="text-[#474747]"
+              dangerouslySetInnerHTML={{ __html: sanitizedAnswer }}
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

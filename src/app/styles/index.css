@@ -1,0 +1,14 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+@import "./theme.css";
+
+@layer base {
+  body {
+    font-family: var(--font-manrope);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--color-main);
+    background-color: var(--color-background);
+  }
+}

@@ -1,0 +1,22 @@
+@theme {
+  /*Цвет*/
+  --color-primary: #6a0bff; /* Фиолетовый или синий... */
+  --color-main: #191919; /*Основной текст */
+  --color-secondary: #474747; /* Второстепенный текст */
+  --color-muted: #5e5e5e; /* Серый текст и иконки */
+  --color-background: #f4f4f4; /* Фон */
+  --color-background-secondary: #f8f8f8; /*Фон второстепенный */
+  --color-border: #e8e8e8; /* Бордеры */
+
+  /*Text */
+
+  /*Межстрочные интервал*/
+  --leading-ui: 1.2;
+  --leading-compact: 1.1;
+
+  /* Шрифт*/
+  --font-manrope: "Manrope", sans-serif;
+
+  /* Тень*/
+  --shadow-card: 0 4px 10px 0 #6a63761a;
+}

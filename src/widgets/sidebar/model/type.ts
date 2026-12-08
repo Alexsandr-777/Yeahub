@@ -1,0 +1,9 @@
+import type { ReactNode } from "react";
+import type { LucideIcon } from "lucide-react";
+
+export interface SidebarGroupProps {
+  label: string;
+  icon: LucideIcon;
+  children: ReactNode;
+  isOpen: boolean;
+}
