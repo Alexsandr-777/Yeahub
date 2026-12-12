@@ -12,4 +12,5 @@ export interface SidebarItemProps {
   icon: LucideIcon;
   label: string;
   isOpen: boolean;
+  to: string;
 }

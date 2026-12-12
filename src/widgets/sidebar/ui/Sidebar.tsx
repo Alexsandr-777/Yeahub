@@ -13,7 +13,7 @@ export function Sidebar() {
       className={`sticky top-0 h-screen self-start shrink-0 bg-white z-60 transition-[width]
          duration-350 ${isOpen ? "w-70" : "w-20"} `}
     >
-      <div className=" mx-auto flex flex-col px-4 ">
+      <div className=" mx-auto flex flex-col px-4 h-full ">
         <div
           className="flex items-center py-[18px] justify-between border-b border-border mb-10
         -mx-4 px-4 relative "
