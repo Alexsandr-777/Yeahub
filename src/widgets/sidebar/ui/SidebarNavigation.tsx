@@ -19,10 +19,7 @@ import { getSidebarVisiibilityClass } from "@/widgets/sidebar/lib/getSidebarVisi
 import { SidebarItem } from "@/widgets/sidebar/ui/SidebarItem";
 import { getSideBarIconClass } from "@/widgets/sidebar/lib/getSideBarIconClass";
 
-export function SidebarNavigation(
-  { isOpen }: { isOpen: boolean },
-  { isOpenGroup }: { isOpenGroup: boolean },
-) {
+export function SidebarNavigation({ isOpen }: { isOpen: boolean }) {
   return (
     <div className="flex flex-col gap-2">
       <nav>
@@ -33,7 +30,7 @@ export function SidebarNavigation(
                ${isOpen && "flex items-center justify-between gap-[50px]"}`}
           >
             <div className="flex items-center gap-2">
-              <House className={`${getSideBarIconClass}`} />
+              <House className={`${getSideBarIconClass()}`} />
 
               <span
                 className={`leading-ui text-secondary text-sm stroke-[1.5] transition-opacity
@@ -47,51 +44,39 @@ export function SidebarNavigation(
             <SidebarItem
               icon={GraduationCap}
               label="Собеседование"
-              isOpenGroup={isOpenGroup}
+              isOpen={isOpen}
             />
             <SidebarItem
               icon={SquareMousePointer}
               label="Задачи"
-              isOpenGroup={isOpenGroup}
+              isOpen={isOpen}
             />
           </SidebarGroup>
           <SidebarGroup label="Блог" icon={BookOpen} isOpen={isOpen}>
-            <SidebarItem
-              icon={TextSearch}
-              label="Все статьи"
-              isOpenGroup={isOpenGroup}
-            />
+            <SidebarItem icon={TextSearch} label="Все статьи" isOpen={isOpen} />
             <SidebarItem
               icon={FolderHeart}
               label="Личный блог"
-              isOpenGroup={isOpenGroup}
+              isOpen={isOpen}
             />
-            <SidebarItem
-              icon={Pencil}
-              label="Написат статью"
-              isOpenGroup={isOpenGroup}
-            />
-            <SidebarItem
-              icon={Bookmark}
-              label="Сохраненные"
-              isOpenGroup={isOpenGroup}
-            />
+            <SidebarItem icon={Pencil} label="Написат статью" isOpen={isOpen} />
+            <SidebarItem icon={Bookmark} label="Сохраненные" isOpen={isOpen} />
           </SidebarGroup>
           <SidebarGroup label="База Знаний" icon={ListChecks} isOpen={isOpen}>
             <SidebarItem
               icon={GalleryHorizontal}
               label="Ресурсы"
-              isOpenGroup={isOpenGroup}
+              isOpen={isOpen}
             />
             <SidebarItem
               icon={CircleQuestionMark}
               label="Вопросы"
-              isOpenGroup={isOpenGroup}
+              isOpen={isOpen}
             />
             <SidebarItem
               icon={PlayingCardsFan}
               label="Коллекции"
-              isOpenGroup={isOpenGroup}
+              isOpen={isOpen}
             />
           </SidebarGroup>
         </div>

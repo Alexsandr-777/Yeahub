@@ -1,5 +1,5 @@
 import { Header } from "@/widgets/header/ui/Header";
-// import { Footer } from "@/widgets/footer/ui/Footer";
+import { Footer } from "@/widgets/footer/ui/Footer";
 import { Outlet } from "react-router";
 import { Sidebar } from "@/widgets/sidebar/ui/Sidebar";
 import { ScrollRestoration } from "react-router";
@@ -16,7 +16,7 @@ export default function MainLayout() {
           </main>
         </div>
       </div>
-      {/* <Footer /> */}
+      <Footer />
       <ScrollRestoration />
     </div>
   );

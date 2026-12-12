@@ -19,7 +19,7 @@ export function SidebarGroup({
         className="flex items-center justify-between gap-[50px] cursor-pointer "
       >
         <div className="flex items-center gap-2">
-          <Icon className={`${getSideBarIconClass}`} />
+          <Icon className={`${getSideBarIconClass()}`} />
 
           <span
             className={`leading-[1.2] text-secondary text-sm stroke-[1.5] whitespace-nowrap
@@ -34,10 +34,14 @@ export function SidebarGroup({
             ${getSidebarVisiibilityClass(isOpen)}`}
         />
       </button>
+
       <div
-        className={`flex flex-col gap-2 ${getSidebarVisiibilityClass(isOpenGroup)}`}
+        className={`grid transition-[grid-template-rows] duration-350 ease-in-out
+          ${isOpenGroup ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
       >
-        {children}
+        <div className={` min-h-0 overflow-hidden  `}>
+          <div className="flex flex-col gap-6 pt-6">{children}</div>
+        </div>
       </div>
     </div>
   );

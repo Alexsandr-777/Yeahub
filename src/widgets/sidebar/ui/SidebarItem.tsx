@@ -2,17 +2,17 @@ import { getSideBarIconClass } from "@/widgets/sidebar/lib/getSideBarIconClass";
 import { getSidebarVisiibilityClass } from "@/widgets/sidebar/lib/getSidebarVisiibilityClass";
 import type { SidebarItemProps } from "@/widgets/sidebar/model/type";
 
-export function SidebarItem({
-  icon: Icon,
-  label,
-  isOpenGroup,
-}: SidebarItemProps) {
+export function SidebarItem({ icon: Icon, label, isOpen }: SidebarItemProps) {
   return (
-    <div className="w-full bg-white py-3 pr-6 pl-4 hover:bg-secondary ">
-      <div className="flex gap-2 ">
-        <Icon className={`${getSideBarIconClass}`} />
+    <div
+      className={`w-full bg-white ${isOpen ? "pr-6 pl-4" : "px-0"}py-3
+      transition-[padding] duration-350  hover:bg-secondary `}
+    >
+      <div className="flex gap-2 overflow-hidden ">
+        <Icon className={`${getSideBarIconClass()}`} />
         <span
-          className={`leading-ui text-main ${getSidebarVisiibilityClass(isOpenGroup)}`}
+          className={`leading-[1.2] text-secondary text-sm stroke-[1.5] whitespace-nowrap
+            ${getSidebarVisiibilityClass(isOpen)}`}
         >
           {label}
         </span>

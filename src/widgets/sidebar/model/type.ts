@@ -11,5 +11,5 @@ export interface SidebarGroupProps {
 export interface SidebarItemProps {
   icon: LucideIcon;
   label: string;
-  isOpenGroup: boolean;
+  isOpen: boolean;
 }
