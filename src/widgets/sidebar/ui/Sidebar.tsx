@@ -1,16 +1,18 @@
 import logo from "@/shared/assets/icon/logo.svg";
 import logoYeaHub from "@/shared/assets/icon/logoYeahub.svg";
-import { Book, BookOpen, ListChecks, House } from "lucide-react";
-import { Link } from "react-router";
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
-import { SidebarGroup } from "./SidebarGroup";
+import { SidebarNavigation } from "@/widgets/sidebar/ui/SidebarNavigation";
 import { useState } from "react";
+import { getSidebarVisiibilityClass } from "@/widgets/sidebar/lib/getSidebarVisiibilityClass";
 
 export function Sidebar() {
   const [isOpen, setIsOpen] = useState(true);
   const hundleToglleSidebar = () => setIsOpen((prev) => !prev);
   return (
-    <aside className="sticky top-0 h-screen self-start shrink-0 bg-white z-60">
+    <aside
+      className={`sticky top-0 h-screen self-start shrink-0 bg-white z-60 transition-[width]
+         duration-350 ${isOpen ? "w-70" : "w-20"} `}
+    >
       <div className=" mx-auto flex flex-col px-4 ">
         <div
           className="flex items-center py-[18px] justify-between border-b border-border mb-10
@@ -18,13 +20,12 @@ export function Sidebar() {
         >
           <div className="flex gap-2 items-center">
             <img src={logo} alt="Yeahub-Icon" className="w-7.5 h-7.5" />
-            {isOpen && (
-              <img
-                src={logoYeaHub}
-                alt="logoYeaHub"
-                className="w-[99px] h-7.5"
-              />
-            )}
+
+            <img
+              src={logoYeaHub}
+              alt="logoYeaHub"
+              className={`w-[99px] h-7.5 ${getSidebarVisiibilityClass(isOpen)}`}
+            />
           </div>
           <button
             onClick={hundleToglleSidebar}
@@ -38,29 +39,7 @@ export function Sidebar() {
             )}
           </button>
         </div>
-        <div className="flex flex-col gap-2 ">
-          <Link
-            to="/"
-            className={` py-2.5 px-3  rounded-xl bg-background-secondary ${isOpen && "flex items-center justify-between gap-[50px]"}`}
-          >
-            <div className="flex items-center gap-2">
-              <House className="size-5.5 stroke-[1.5] text-secondary" />
-              {isOpen && (
-                <span className="leading-ui text-secondary text-sm stroke-[1.5]">
-                  Главная
-                </span>
-              )}
-            </div>
-          </Link>
-          <SidebarGroup label="Обучение" icon={Book} children isOpen={isOpen} />
-          <SidebarGroup label="Блог" icon={BookOpen} children isOpen={isOpen} />
-          <SidebarGroup
-            label="База Знаний"
-            icon={ListChecks}
-            children
-            isOpen={isOpen}
-          />
-        </div>
+        <SidebarNavigation isOpen={isOpen} />
       </div>
     </aside>
   );

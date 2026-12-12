@@ -7,3 +7,9 @@ export interface SidebarGroupProps {
   children: ReactNode;
   isOpen: boolean;
 }
+
+export interface SidebarItemProps {
+  icon: LucideIcon;
+  label: string;
+  isOpenGroup: boolean;
+}
