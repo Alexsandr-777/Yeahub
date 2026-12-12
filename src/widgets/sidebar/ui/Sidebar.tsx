@@ -1,9 +1,18 @@
 import logo from "@/shared/assets/icon/logo.svg";
 import logoYeaHub from "@/shared/assets/icon/logoYeahub.svg";
-import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import {
+  PanelLeftClose,
+  PanelLeftOpen,
+  MessageCircleText,
+  SquareArrowLeftExit,
+} from "lucide-react";
 import { SidebarNavigation } from "@/widgets/sidebar/ui/SidebarNavigation";
 import { useState } from "react";
-import { getSidebarVisiibilityClass } from "@/widgets/sidebar/lib/getSidebarVisiibilityClass";
+import {
+  getSidebarVisibilityClass,
+  SIDEBAR_BUTTON_TEXT,
+} from "../lib/sidebarStyle";
+import { Button } from "@/shared/ui/button/Button";
 
 export function Sidebar() {
   const [isOpen, setIsOpen] = useState(true);
@@ -11,7 +20,7 @@ export function Sidebar() {
   return (
     <aside
       className={`sticky top-0 h-screen self-start shrink-0 bg-white z-60 transition-[width]
-         duration-350 ${isOpen ? "w-70" : "w-20"} `}
+         duration-350 ${isOpen ? "w-64" : "w-20"} `}
     >
       <div className=" mx-auto flex flex-col px-4 h-full ">
         <div
@@ -24,7 +33,7 @@ export function Sidebar() {
             <img
               src={logoYeaHub}
               alt="logoYeaHub"
-              className={`w-[99px] h-7.5 ${getSidebarVisiibilityClass(isOpen)}`}
+              className={`w-[99px] h-7.5 ${getSidebarVisibilityClass(isOpen)}`}
             />
           </div>
           <button
@@ -40,6 +49,33 @@ export function Sidebar() {
           </button>
         </div>
         <SidebarNavigation isOpen={isOpen} />
+
+        <div className={`shrink-0 flex flex-col gap-2 mt-[50px] `}>
+          <Button
+            label="Поддержка"
+            icon={MessageCircleText}
+            variant="primary"
+            iconClassName="size-5.5 shrink-0"
+            textClassName={`
+              ${SIDEBAR_BUTTON_TEXT}
+              ${isOpen ? "max-w-40 opacity-100" : "max-w-0 opacity-0"}
+              `}
+            className={`flex justify-center items-center p-3 transition-[gap] duration-350  
+               ${isOpen ? "gap-2" : "gap-0"} rounded-xl`}
+          />
+          <Button
+            label="Выход"
+            icon={SquareArrowLeftExit}
+            variant="danger"
+            iconClassName="size-5.5 shrink-0"
+            textClassName={`
+              ${SIDEBAR_BUTTON_TEXT}
+              ${isOpen ? "max-w-40 opacity-100" : "max-w-0 opacity-0"}
+              `}
+            className={`flex justify-center items-center p-3 transition-[gap] duration-350  
+               ${isOpen ? "gap-2" : "gap-0"} rounded-xl`}
+          />
+        </div>
       </div>
     </aside>
   );

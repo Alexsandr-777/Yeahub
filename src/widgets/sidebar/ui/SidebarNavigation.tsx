@@ -20,7 +20,7 @@ import {
 
 export function SidebarNavigation({ isOpen }: { isOpen: boolean }) {
   return (
-    <div className="flex flex-col gap-2 flex-1 min-h-0 overflow-y-auto">
+    <div className="flex flex-col gap-2  min-h-0 overflow-y-auto">
       <nav>
         <div className="flex flex-col gap-2 ">
           <SidebarSingleItem
@@ -35,11 +35,13 @@ export function SidebarNavigation({ isOpen }: { isOpen: boolean }) {
               icon={GraduationCap}
               label="Собеседование"
               isOpen={isOpen}
+              to="/interview"
             />
             <SidebarItem
               icon={SquareMousePointer}
               label="Задачи"
               isOpen={isOpen}
+              to="/tasks"
             />
           </SidebarGroup>
           {/* <SidebarGroup label="Блог" icon={BookOpen} isOpen={isOpen}>
@@ -57,20 +59,20 @@ export function SidebarNavigation({ isOpen }: { isOpen: boolean }) {
               icon={GalleryHorizontal}
               label="Ресурсы"
               isOpen={isOpen}
-              to="/"
+              to="/resources"
             />
 
             <SidebarItem
               icon={CircleQuestionMark}
               label="Вопросы"
               isOpen={isOpen}
-              to="questions"
+              to="/questions"
             />
             <SidebarItem
               icon={PlayingCardsFan}
               label="Коллекции"
               isOpen={isOpen}
-              to="/"
+              to="/collections"
             />
           </SidebarGroup>
 
@@ -78,7 +80,7 @@ export function SidebarNavigation({ isOpen }: { isOpen: boolean }) {
             icon={ChartPie}
             label="Аналитика"
             isOpen={isOpen}
-            to="/"
+            to="/analytics"
           />
         </div>
       </nav>

@@ -34,7 +34,8 @@ export function SidebarGroup({
         </div>
 
         <ChevronDown
-          className={`size-5.5 text-secondary stroke-[1.5] shrink-0
+          className={`
+            ${SIDEBAR_TEXT_CLASS}
             ${getSidebarVisibilityClass(isOpen)}`}
         />
       </button>

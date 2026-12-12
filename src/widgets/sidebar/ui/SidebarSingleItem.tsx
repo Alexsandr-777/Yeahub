@@ -4,7 +4,7 @@ import {
   SIDEBAR_TEXT_CLASS,
 } from "@/widgets/sidebar/lib/sidebarStyle";
 import { NavLink } from "react-router";
-import { getSidebarVisiibilityClass } from "../lib/getSidebarVisiibilityClass";
+import { getSidebarVisibilityClass } from "../lib/sidebarStyle";
 import type { SidebarItemProps } from "@/widgets/sidebar/model/type";
 
 export function SidebarSingleItem({
@@ -24,7 +24,7 @@ export function SidebarSingleItem({
         <Icon className={SIDEBAR_ICON_CLASS} />
 
         <span
-          className={`${SIDEBAR_TEXT_CLASS} ${getSidebarVisiibilityClass(isOpen)}`}
+          className={`${SIDEBAR_TEXT_CLASS} ${getSidebarVisibilityClass(isOpen)}`}
         >
           {label}
         </span>

@@ -5,6 +5,7 @@ import {
 } from "../lib/sidebarStyle";
 import type { SidebarItemProps } from "@/widgets/sidebar/model/type";
 import { NavLink } from "react-router";
+import { getSidebarBackgroundClass } from "../lib/sidebarStyle";
 
 export function SidebarItem({
   icon: Icon,
@@ -15,8 +16,11 @@ export function SidebarItem({
   return (
     <NavLink
       to={to}
-      className={`w-full ${isOpen ? "pr-6 pl-4" : "px-0"} py-3
-      transition-[padding] duration-350  hover:bg-background rounded-xl`}
+      className={({ isActive }) =>
+        `w-full ${isOpen ? "pr-6 pl-4" : "px-0"} py-3
+  transition-[padding] duration-350 rounded-xl
+  ${getSidebarBackgroundClass(isActive)}`
+      }
     >
       <div className="flex gap-2.5 overflow-hidden items-center  ">
         <Icon className={SIDEBAR_ICON_CLASS} />
