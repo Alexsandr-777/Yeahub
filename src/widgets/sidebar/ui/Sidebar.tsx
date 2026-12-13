@@ -14,9 +14,19 @@ import {
 } from "../lib/sidebarStyle";
 import { Button } from "@/shared/ui/button/Button";
 
+
 export function Sidebar() {
   const [isOpen, setIsOpen] = useState(true);
   const hundleToglleSidebar = () => setIsOpen((prev) => !prev);
+
+  const sidebarButtonProps = {
+    iconClassName: "size-5.5 shrink-0",
+    textClassName: `
+              ${SIDEBAR_BUTTON_TEXT}
+              ${isOpen ? "max-w-40 opacity-100" : "max-w-0 opacity-0"}`,
+    className: `flex justify-center items-center p-3 transition-[gap] duration-350  
+               ${isOpen ? "gap-2" : "gap-0"} rounded-xl`,
+  };
   return (
     <aside
       className={`sticky top-0 h-screen self-start shrink-0 bg-white z-60 transition-[width]
@@ -39,7 +49,8 @@ export function Sidebar() {
           <button
             onClick={hundleToglleSidebar}
             className=" w-5.5 h-5.5 rounded-full cursor-pointer absolute right-0 top-1/2 
-            translate-x-1/2 -translate-y-1/2 z-50 bg-white "
+            translate-x-1/2 -translate-y-1/2 z-50 bg-white"
+            aria-label={isOpen ? "Свернуть меню" : "Развернуть меню"}
           >
             {isOpen ? (
               <PanelLeftClose className="size-5 stroke-[1.5] text-muted " />
@@ -55,25 +66,14 @@ export function Sidebar() {
             label="Поддержка"
             icon={MessageCircleText}
             variant="primary"
-            iconClassName="size-5.5 shrink-0"
-            textClassName={`
-              ${SIDEBAR_BUTTON_TEXT}
-              ${isOpen ? "max-w-40 opacity-100" : "max-w-0 opacity-0"}
-              `}
-            className={`flex justify-center items-center p-3 transition-[gap] duration-350  
-               ${isOpen ? "gap-2" : "gap-0"} rounded-xl`}
+            {...sidebarButtonProps}
           />
+
           <Button
             label="Выход"
             icon={SquareArrowLeftExit}
             variant="danger"
-            iconClassName="size-5.5 shrink-0"
-            textClassName={`
-              ${SIDEBAR_BUTTON_TEXT}
-              ${isOpen ? "max-w-40 opacity-100" : "max-w-0 opacity-0"}
-              `}
-            className={`flex justify-center items-center p-3 transition-[gap] duration-350  
-               ${isOpen ? "gap-2" : "gap-0"} rounded-xl`}
+            {...sidebarButtonProps}
           />
         </div>
       </div>

@@ -3,7 +3,6 @@ import { SidebarItem } from "@/widgets/sidebar/ui/SidebarItem";
 import { SidebarSingleItem } from "@/widgets/sidebar/ui/SidebarSingleItem";
 import {
   Book,
-  // BookOpen,
   ListChecks,
   House,
   ChartPie,
@@ -12,10 +11,6 @@ import {
   GalleryHorizontal,
   CircleQuestionMark,
   PlayingCardsFan,
-  /*TextSearch,
-  FolderHeart,
-  Pencil,
-  Bookmark,*/
 } from "lucide-react";
 
 export function SidebarNavigation({ isOpen }: { isOpen: boolean }) {
@@ -44,16 +39,6 @@ export function SidebarNavigation({ isOpen }: { isOpen: boolean }) {
               to="/tasks"
             />
           </SidebarGroup>
-          {/* <SidebarGroup label="Блог" icon={BookOpen} isOpen={isOpen}>
-            <SidebarItem icon={TextSearch} label="Все статьи" isOpen={isOpen} />
-            <SidebarItem
-              icon={FolderHeart}
-              label="Личный блог"
-              isOpen={isOpen}
-            />
-            <SidebarItem icon={Pencil} label="Написат статью" isOpen={isOpen} />
-            <SidebarItem icon={Bookmark} label="Сохраненные" isOpen={isOpen} />
-          </SidebarGroup> */}
           <SidebarGroup label="База Знаний" icon={ListChecks} isOpen={isOpen}>
             <SidebarItem
               icon={GalleryHorizontal}

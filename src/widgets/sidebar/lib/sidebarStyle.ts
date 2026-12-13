@@ -3,7 +3,7 @@ export const SIDEBAR_TEXT_CLASS =
 export const SIDEBAR_ICON_CLASS =
   "size-5.5 stroke-[1.5] text-secondary shrink-0";
 
-export const SIDEBAR_BUTTON_TEXT = `font-semibold text-base stroke-[1.5] leading-compact  
+export const SIDEBAR_BUTTON_TEXT = `font-semibold text-base  leading-compact  
  whitespace-nowrap  transition-[max-width,opacity] duration-350 
  overflow-hidden ease-in-out `;
 

@@ -1,6 +1,8 @@
 import { useGetQuestionsQuery } from "@/entities/question/api/questionApi";
 import { QuestionItem } from "@/entities/question/ui/QuestionItem";
+import { QuestionListError } from "@/pages/questions/ui/QuestionListError";
 import { RegistrationBanner } from "@/pages/questions/ui/RegistrationBanner";
+import { LoaderSpiner } from "@/shared/ui/loader-spinner/LoaderSpiner";
 
 export function QuestionList() {
   const questionsList = useGetQuestionsQuery({
@@ -10,7 +12,19 @@ export function QuestionList() {
   console.log(questionsList);
   console.log(questionsList.data?.data);
   const questions = questionsList.data?.data;
-  if (!questions) return <p>Нет данных</p>;
+  if (questionsList.isLoading)
+    return (
+      <div className="flex items-center justify-center w-full h-100">
+        <LoaderSpiner />
+      </div>
+    );
+  if (questionsList.error) return <QuestionListError />;
+  if (!questions?.length)
+    return (
+      <div>
+        <p>Список вопросов пуст</p>
+      </div>
+    );
 
   return (
     <div className="flex flex-col gap-6 mb-[130px]">

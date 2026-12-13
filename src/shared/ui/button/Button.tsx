@@ -1,8 +1,8 @@
 import type { ButtonProps } from "@/shared/ui/button/type";
 
 const buttonVariants = {
-  primary: "bg-primary text-white  cursor-pointer",
-  danger: "border border-border-red text-border-red cursor-pointer",
+  primary: "bg-primary text-white  cursor-pointer rounded-xl",
+  danger: "border border-border-red text-border-red cursor-pointer rounded-xl",
 };
 
 export function Button({
