@@ -1,17 +1,18 @@
-import { Link } from "react-router";
+import { useNavigate } from "react-router";
+import { Button } from "@/shared/ui/button/Button";
 
 export function RegistrationBanner() {
+  const navigate = useNavigate();
   return (
-    <div className="w-full m-auto flex justify-between items-center py-4 px-6">
-      <p className="text-xl leading-[1.2]">
-        Ещё 10 вопросов доступно зарегистрированным пользователям
+    <div className="w-full m-auto flex justify-between items-center py-4 px-6 bg-purple rounded-xl">
+      <p className="text-xl leading-ui">
+        Полная база вопросов доступна зарегистрированным пользователям
       </p>
-      <Link
-        to={"/registration"}
-        className=" p-[13px] border border-[#6A0BFF] rounded-xl font-semibold leading-[1.1] text-[#6A0BFF] "
-      >
-        Зарегестрироваться
-      </Link>
+      <Button
+        onClick={() => navigate("/registration")}
+        label="Регистрация"
+        variant="primary"
+      />
     </div>
   );
 }

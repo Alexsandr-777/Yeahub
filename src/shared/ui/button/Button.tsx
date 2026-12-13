@@ -1,3 +1,4 @@
+import { BUTTON_BASE, BUTTON_TEXT } from "@/shared/ui/button/buttonStyle";
 import type { ButtonProps } from "@/shared/ui/button/type";
 
 const buttonVariants = {
@@ -17,10 +18,12 @@ export function Button({
   return (
     <button
       onClick={onClick}
-      className={`${buttonVariants[variant]}  ${className ?? ""}`}
+      className={`
+        ${buttonVariants[variant]}  
+        ${className ?? BUTTON_BASE}`}
     >
       {Icon && <Icon className={iconClassName} />}
-      <span className={textClassName}>{label}</span>
+      <span className={textClassName ?? BUTTON_TEXT}>{label}</span>
     </button>
   );
 }

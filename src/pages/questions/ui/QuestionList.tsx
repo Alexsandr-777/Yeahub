@@ -1,34 +1,45 @@
 import { useGetQuestionsQuery } from "@/entities/question/api/questionApi";
 import { QuestionItem } from "@/entities/question/ui/QuestionItem";
 import { QuestionListError } from "@/pages/questions/ui/QuestionListError";
+import { QuestionListEmpty } from "@/pages/questions/ui/QuestionListEmpty";
 import { RegistrationBanner } from "@/pages/questions/ui/RegistrationBanner";
 import { LoaderSpiner } from "@/shared/ui/loader-spinner/LoaderSpiner";
+import { useEffect, useState } from "react";
+import { Pagination } from "@/shared/ui/pagination/Pagination";
 
 export function QuestionList() {
+  const [page, setPage] = useState(1);
   const questionsList = useGetQuestionsQuery({
-    page: 1,
+    page: page,
     limit: 10,
   });
-  console.log(questionsList);
-  console.log(questionsList.data?.data);
+  const limit = questionsList.data?.limit ?? 10;
+  const total = questionsList.data?.total ?? 0;
   const questions = questionsList.data?.data;
+  const { isFetching, currentData } = questionsList;
+
+  useEffect(() => {
+    if (!isFetching && currentData) {
+      window.scrollTo({
+        top: 0,
+        behavior: "instant",
+      });
+    }
+  }, [isFetching, currentData, page]);
+
   if (questionsList.isLoading)
     return (
       <div className="flex items-center justify-center w-full h-100">
         <LoaderSpiner />
       </div>
     );
-  if (questionsList.error) return <QuestionListError />;
-  if (!questions?.length)
-    return (
-      <div>
-        <p>Список вопросов пуст</p>
-      </div>
-    );
+  if (questionsList.error)
+    return <QuestionListError refetch={questionsList.refetch} />;
+  if (!questions?.length) return <QuestionListEmpty />;
 
   return (
-    <div className="flex flex-col gap-6 mb-[130px]">
-      <h3 className="w-full h-12 border-b-[0.5px] border-[#E8E8E8]  text-2xl leading-[1.2]">
+    <div className="flex flex-col gap-6 mb-[130px] ">
+      <h3 className="w-full h-12 border-b-[0.5px] border-border  text-2xl leading-ui">
         Вопросы React, JavaScript
       </h3>
       <ul className="flex flex-col gap-6">
@@ -38,6 +49,7 @@ export function QuestionList() {
           </li>
         ))}
       </ul>
+      <Pagination page={page} total={total} limit={limit} setPage={setPage} />
       <RegistrationBanner />
     </div>
   );

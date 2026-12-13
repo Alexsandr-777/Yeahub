@@ -17,11 +17,11 @@ export function QuestionItem({ question }: QustionItemProps) {
   const handleToggleQuestion = () => setIsOpen((prev) => !prev);
 
   return (
-    <div className="w-full flex-col rounded-lg border-b border-[#E8E8E8] py-4 px-6 shadow-[0_4px_10px_0_#6A63761A]">
+    <div className="w-full flex flex-col  rounded-lg border-b border-[#E8E8E8] py-4 px-6 shadow-[0_4px_10px_0_#6A63761A]">
       <div className="flex items-center justify-between ">
         <div className="w-full flex gap-1 items-center">
           <img src={elipse} alt="ellipse" className="w-2 h-2 " />
-          <p className="text-xl leading-[1.2]">{question.title}</p>
+          <p className="text-lg leading-[1.2]">{question.title}</p>
         </div>
 
         <button
@@ -42,8 +42,8 @@ export function QuestionItem({ question }: QustionItemProps) {
           isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
         }`}
       >
-        <div className=" min-h-0 overflow-hidden w-full flex flex-col  gap-6 mt-6 ">
-          <div className="w-full flex justify-between">
+        <div className=" min-h-0 overflow-hidden w-full flex flex-col  gap-6 ">
+          <div className="w-full flex justify-between  mt-6">
             <div className="flex items-center  gap-2.5">
               <QuestiionBadge label="Рейтинг" value={question.rate} />
               <QuestiionBadge label="Сложность" value={question.complexity} />
