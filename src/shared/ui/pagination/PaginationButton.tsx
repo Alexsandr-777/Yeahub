@@ -10,15 +10,17 @@ export function PaginationButton({
   onClick,
   isActive,
   children,
+  disabled,
 }: PaginationButtonProps) {
   return (
     <button
       onClick={onClick}
       className={` inline-flex items-center justify-center
-        rounded-lg text-sm text-secondary  cursor-pointer py-0.5 px-1.5
-        disabled:opacity-30 disabled:cursor-not-allowed ${
+        rounded-lg text-sm text-secondary  cursor-pointer size-6.5
+        disabled:opacity-30 disabled:cursor-default ${
           isActive ? "bg-primary text-white" : "bg-white"
         }`}
+      disabled={disabled}
     >
       {children}
     </button>
