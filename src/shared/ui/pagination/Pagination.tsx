@@ -1,5 +1,6 @@
 import { PaginationButton } from "./PaginationButton";
 import { CircleChevronLeft, CircleChevronRight } from "lucide-react";
+import { getPaginationItems } from "@/shared/ui/pagination/lib/getPaginationItems";
 
 type PaginationProps = {
   setPage: (page: number) => void;
@@ -9,22 +10,11 @@ type PaginationProps = {
 };
 
 export function Pagination({ page, setPage, total, limit }: PaginationProps) {
-  const totalPage = Math.ceil(total / limit);
-  const arrayNumberPage = [];
-  for (let i = 1; i <= totalPage; i++) {
-    arrayNumberPage.push(i);
-  }
+  const totalPages = Math.ceil(total / limit);
+  const items = getPaginationItems(page, totalPages);
   const handleChangePage = (numPage: number) => {
     setPage(numPage);
   };
-
-  let start = page <= 3 ? 0 : page - 3;
-  if (start > totalPage - 6) {
-    start = totalPage - 6;
-  }
-  const end = start + 6;
-
-  const visiblePage = arrayNumberPage.slice(start, end);
 
   return (
     <div className="mt-5">
@@ -38,42 +28,27 @@ export function Pagination({ page, setPage, total, limit }: PaginationProps) {
               <CircleChevronLeft className="w-7 h-7  text-primary stroke-1" />
             </PaginationButton>
           </li>
-          {!visiblePage.includes(1) && (
-            <li>
-              <PaginationButton onClick={() => handleChangePage(1)}>
-                1
-              </PaginationButton>
-              {visiblePage[0] > 2 && <span>...</span>}
-            </li>
-          )}
 
-          {visiblePage.map((item) => {
+          {items.map((item) => {
+            if (item.type === "dots") {
+              return <li key={item.id}>...</li>;
+            }
             return (
-              <li key={item}>
+              <li key={item.value}>
                 <PaginationButton
-                  onClick={() => handleChangePage(item)}
-                  isActive={page === item}
+                  onClick={() => handleChangePage(item.value)}
+                  isActive={page === item.value}
                 >
-                  {item}
+                  {item.value}
                 </PaginationButton>
               </li>
             );
           })}
 
-          {!visiblePage.includes(totalPage) && (
-            <li>
-              {totalPage - visiblePage[visiblePage.length - 1] > 1 && (
-                <span>...</span>
-              )}
-              <PaginationButton onClick={() => handleChangePage(totalPage)}>
-                {totalPage}
-              </PaginationButton>
-            </li>
-          )}
           <li className="flex items-center justify-center">
             <PaginationButton
               onClick={() => handleChangePage(page + 1)}
-              disabled={page >= totalPage}
+              disabled={page >= totalPages}
             >
               <CircleChevronRight className="w-7 h-7  text-primary stroke-1" />
             </PaginationButton>
