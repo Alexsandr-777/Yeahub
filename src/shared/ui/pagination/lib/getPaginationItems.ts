@@ -1,5 +1,7 @@
-export const getPaginationItems = (page, totalPages) => {
-  const numbersPage = [];
+import type { PaginationParams, PaginationItemType } from "../types";
+export const getPaginationItems = ({ page, totalPages }: PaginationParams) => {
+  if (totalPages <= 0) return [];
+  const numbersPage: number[] = [];
   for (let i = 1; i <= totalPages; i++) {
     numbersPage.push(i);
   }
@@ -12,23 +14,23 @@ export const getPaginationItems = (page, totalPages) => {
 
   const visiblePages = numbersPage.slice(start, end);
 
-  const itemsPage = visiblePages.map((num) => ({
+  const paginationItems: PaginationItemType[] = visiblePages.map((num) => ({
     type: "button",
     value: num,
   }));
   if (!visiblePages.includes(1)) {
     if (visiblePages[0] > 2) {
-      itemsPage.unshift({ type: "dots", id: "start-dots" });
+      paginationItems.unshift({ type: "dots", id: "start-dots" });
     }
 
-    itemsPage.unshift({ type: "button", value: 1 });
+    paginationItems.unshift({ type: "button", value: 1 });
   }
   if (!visiblePages.includes(totalPages)) {
     if (totalPages - visiblePages[visiblePages.length - 1] > 1) {
-      itemsPage.push({ type: "dots", id: "end-dots" });
+      paginationItems.push({ type: "dots", id: "end-dots" });
     }
 
-    itemsPage.push({ type: "button", value: totalPages });
+    paginationItems.push({ type: "button", value: totalPages });
   }
-  return itemsPage;
+  return paginationItems;
 };
