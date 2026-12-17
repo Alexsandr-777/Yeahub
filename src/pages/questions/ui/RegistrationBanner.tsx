@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router";
-import { Button } from "@/shared/ui/button/Button";
+import { Button } from "@/shared/ui";
 
 export function RegistrationBanner() {
   const navigate = useNavigate();

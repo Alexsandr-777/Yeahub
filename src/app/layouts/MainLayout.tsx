@@ -1,12 +1,11 @@
-import { Header } from "@/widgets/header/ui/Header";
-// import { Footer } from "@/widgets/footer/ui/Footer";
+import { Header } from "@/widgets/header";
 import { Outlet } from "react-router";
-import { Sidebar } from "@/widgets/sidebar/ui/Sidebar";
+import { Sidebar } from "@/widgets/sidebar";
 import { ScrollRestoration } from "react-router";
 
 export default function MainLayout() {
   return (
-    <div className="flex flex-col min-h-screen bg-[#F4F4F4]">
+    <div className="flex flex-col min-h-screen bg-background">
       <div className="flex flex-1">
         <Sidebar />
         <div className="flex flex-col flex-1 min-w-0">
@@ -16,7 +15,6 @@ export default function MainLayout() {
           </main>
         </div>
       </div>
-      {/* <Footer /> */}
       <ScrollRestoration />
     </div>
   );

@@ -1,5 +1,5 @@
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
-import popoverElipses from "@/shared/assets/icon/popoverElipses.svg";
+import { popoverElipses } from "@/shared/assets";
 import { NavLink } from "react-router";
 import { PanelRightClose, GraduationCap, History, Heart } from "lucide-react";
 
@@ -10,7 +10,7 @@ export function QuestionPopover({ id }: { id: number }) {
         <button
           type="button"
           aria-label="Выпадающее меню вопроса"
-          className="flex items-center justify-center rounded-lg w-7 h-7 hover:bg-[#f4f4f4] cursor-pointer"
+          className="flex items-center justify-center rounded-lg w-7 h-7 hover:bg-background cursor-pointer"
         >
           <img
             src={popoverElipses}
@@ -25,11 +25,11 @@ export function QuestionPopover({ id }: { id: number }) {
           side="bottom"
           align="end"
           sideOffset={8}
-          className="z-10 bg-white rounded-[20px] border border-[#E8E8E8] p-1.5
+          className="z-10 bg-white rounded-[20px] border border-border p-1.5
           shadow-[0_4px_10px_0_#6A6376] flex flex-col gap-1.5
-          *:rounded-xl *:py-1.5 *:px-5 *:hover:bg-[#F4F4F4] *:hover:text-[#6A0BFF] *:flex  *:items-center *:gap-4
+          *:rounded-xl *:py-1.5 *:px-5 *:hover:bg-background *:hover:text-primary *:flex  *:items-center *:gap-4
           *:data-disabled:opacity-50 *:data-disabled: pointer-event-none *:font-normal *:text-sm
-          *:leading-[1.2] 
+          *:leading-ui 
           [&_svg]:size-5 [&_svg]:stroke-1.5
           "
         >

@@ -1,10 +1,9 @@
-import type { QuestionItem } from "@/entities/question/api/types";
+import type { QuestionItem } from "../api/types";
 import { useState } from "react";
 import DOMPurify from "dompurify";
-import ellipse from "@/shared/assets/icon/ellipse 3558.svg";
-import chevronDownIcon from "@/shared/assets/icon/vectorDawn.svg";
-import { QuestionBadge } from "@/entities/question/ui/QuestiionBadge";
-import { QuestionPopover } from "@/entities/question/ui/QuestionPopover";
+import { ellipse, vectorDawn } from "@/shared/assets";
+import { QuestionBadge } from "./QuestionBadge";
+import { QuestionPopover } from "./QuestionPopover";
 
 type QuestionItemProps = {
   question: QuestionItem;
@@ -32,7 +31,7 @@ export function QuestionItem({ question }: QuestionItemProps) {
 
         <div className="w-6 h-6 cursor-pointer">
           <img
-            src={chevronDownIcon}
+            src={vectorDawn}
             alt=""
             className={`w-4 h-auto shrink-0 transition-transform 
                 duration-350 ${isOpen ? "rotate-180" : "rotate-0 "}`}

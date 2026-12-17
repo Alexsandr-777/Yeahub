@@ -1,4 +1,4 @@
-import { baseApi } from "@/shared/api/baseApi";
+import { baseApi } from "@/shared/api";
 import type { QuestionsResponse, QuestionParams } from "./types";
 
 export const questionsApi = baseApi.injectEndpoints({

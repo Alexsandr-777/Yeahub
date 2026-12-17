@@ -1,4 +1,4 @@
-import { QuestionList } from "@/pages/questions/ui/QuestionList";
+import { QuestionList } from "./QuestionList";
 
 export function QuestionsPage() {
   return (

@@ -1,12 +1,10 @@
-import { useGetQuestionsQuery } from "@/entities/question/api/questionApi";
-import { QuestionItem } from "@/entities/question/ui/QuestionItem";
-import { QuestionListError } from "@/pages/questions/ui/QuestionListError";
-import { QuestionListEmpty } from "@/pages/questions/ui/QuestionListEmpty";
-import { RegistrationBanner } from "@/pages/questions/ui/RegistrationBanner";
-import { LoaderSpiner } from "@/shared/ui/loader-spinner/LoaderSpinner";
-import { Pagination } from "@/shared/ui/pagination/Pagination";
-import { useSearchParams } from "react-router";
 import { useEffect } from "react";
+import { useSearchParams } from "react-router";
+import { useGetQuestionsQuery, QuestionItem } from "@/entities/question";
+import { LoaderSpinner, Pagination } from "@/shared/ui";
+import { QuestionListError } from "./QuestionListError";
+import { QuestionListEmpty } from "./QuestionListEmpty";
+import { RegistrationBanner } from "./RegistrationBanner";
 
 export function QuestionList() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -36,7 +34,7 @@ export function QuestionList() {
   if (questionsList.isLoading)
     return (
       <div className="flex items-center justify-center w-full h-100">
-        <LoaderSpiner />
+        <LoaderSpinner />
       </div>
     );
   if (questionsList.error)

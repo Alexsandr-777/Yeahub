@@ -1,5 +1,5 @@
-import { BUTTON_BASE, BUTTON_TEXT } from "@/shared/ui/button/buttonStyle";
-import type { ButtonProps } from "@/shared/ui/button/type";
+import { BUTTON_BASE, BUTTON_TEXT } from "./buttonStyle";
+import type { ButtonProps } from "./type";
 
 const buttonVariants = {
   primary: "bg-primary text-white  cursor-pointer rounded-xl",

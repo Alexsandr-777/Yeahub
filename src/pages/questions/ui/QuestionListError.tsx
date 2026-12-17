@@ -1,4 +1,4 @@
-import { Button } from "@/shared/ui/button/Button";
+import { Button } from "@/shared/ui";
 import { Info } from "lucide-react";
 
 type QuestionListErrorProps = {

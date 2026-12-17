@@ -1,12 +1,11 @@
+import { NavLink } from "react-router";
 import {
-  // getSidebarBackgroundClass,
+  getSidebarVisibilityClass,
   SIDEBAR_ICON_CLASS,
   SIDEBAR_TEXT_CLASS,
-} from "@/widgets/sidebar/lib/sidebarStyle";
-import { NavLink } from "react-router";
-import { getSidebarVisibilityClass } from "../lib/sidebarStyle";
-import type { SidebarItemProps } from "@/widgets/sidebar/model/type";
-import { Tooltip } from "@/shared/ui/tooltip/Tooltip";
+} from "../lib/sidebarStyle";
+import type { SidebarItemProps } from "../model/type";
+import { Tooltip } from "@/shared/ui";
 
 export function SidebarSingleItem({
   icon: Icon,

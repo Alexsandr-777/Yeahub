@@ -1,13 +1,12 @@
-import type { SidebarGroupProps } from "@/widgets/sidebar/model/type";
-import { ChevronDown } from "lucide-react";
-import { getSidebarVisibilityClass } from "../lib/sidebarStyle";
 import { useState } from "react";
-
+import type { SidebarGroupProps } from "../model/type";
+import { ChevronDown } from "lucide-react";
 import {
+  getSidebarVisibilityClass,
   SIDEBAR_ICON_CLASS,
   SIDEBAR_TEXT_CLASS,
-} from "@/widgets/sidebar/lib/sidebarStyle";
-import { Tooltip } from "@/shared/ui/tooltip/Tooltip";
+} from "../lib/sidebarStyle";
+import { Tooltip } from "@/shared/ui";
 
 export function SidebarGroup({
   label,

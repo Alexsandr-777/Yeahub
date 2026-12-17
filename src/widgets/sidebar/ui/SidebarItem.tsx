@@ -3,10 +3,9 @@ import {
   SIDEBAR_ICON_CLASS,
   SIDEBAR_TEXT_CLASS,
 } from "../lib/sidebarStyle";
-import type { SidebarItemProps } from "@/widgets/sidebar/model/type";
+import type { SidebarItemProps } from "../model/type";
 import { NavLink } from "react-router";
-// import { getSidebarBackgroundClass } from "../lib/sidebarStyle";
-import { Tooltip } from "@/shared/ui/tooltip/Tooltip";
+import { Tooltip } from "@/shared/ui";
 
 export function SidebarItem({
   icon: Icon,

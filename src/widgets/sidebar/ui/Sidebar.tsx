@@ -1,19 +1,17 @@
-import logo from "@/shared/assets/icon/logo.svg";
-import logoYeaHub from "@/shared/assets/icon/logoYeahub.svg";
+import { useState } from "react";
 import {
   PanelLeftClose,
   PanelLeftOpen,
   MessageCircleText,
   SquareArrowLeftExit,
 } from "lucide-react";
-import { SidebarNavigation } from "@/widgets/sidebar/ui/SidebarNavigation";
-import { useState } from "react";
+import { SidebarNavigation } from "./SidebarNavigation";
+import { logo, logoYeaHub } from "@/shared/assets";
 import {
   getSidebarVisibilityClass,
   SIDEBAR_BUTTON_TEXT,
 } from "../lib/sidebarStyle";
-import { Button } from "@/shared/ui/button/Button";
-
+import { Button } from "@/shared/ui";
 
 export function Sidebar() {
   const [isOpen, setIsOpen] = useState(true);

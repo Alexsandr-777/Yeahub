@@ -1,6 +1,6 @@
-import { SidebarGroup } from "@/widgets/sidebar/ui/SidebarGroup";
-import { SidebarItem } from "@/widgets/sidebar/ui/SidebarItem";
-import { SidebarSingleItem } from "@/widgets/sidebar/ui/SidebarSingleItem";
+import { SidebarGroup } from "./SidebarGroup";
+import { SidebarItem } from "./SidebarItem";
+import { SidebarSingleItem } from "./SidebarSingleItem";
 import {
   Book,
   ListChecks,
