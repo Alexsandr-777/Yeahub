@@ -1,6 +1,7 @@
-import { PaginationButton } from "./PaginationButton";
 import { CircleChevronLeft, CircleChevronRight } from "lucide-react";
+
 import { getPaginationItems } from "../lib/getPaginationItems";
+import { PaginationButton } from "./PaginationButton";
 
 type PaginationProps = {
   setPage: (page: number) => void;

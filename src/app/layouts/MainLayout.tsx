@@ -1,7 +1,8 @@
-import { Header } from "@/widgets/header";
 import { Outlet } from "react-router";
-import { Sidebar } from "@/widgets/sidebar";
 import { ScrollRestoration } from "react-router";
+
+import { Header } from "@/widgets/header";
+import { Sidebar } from "@/widgets/sidebar";
 
 export default function MainLayout() {
   return (

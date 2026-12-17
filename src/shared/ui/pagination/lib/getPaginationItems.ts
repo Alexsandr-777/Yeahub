@@ -1,4 +1,4 @@
-import type { PaginationParams, PaginationItemType } from "../model/types";
+import type { PaginationItemType,PaginationParams } from "../model/types";
 export const getPaginationItems = ({ page, totalPages }: PaginationParams) => {
   if (totalPages <= 0) return [];
   const pageNumbers: number[] = [];

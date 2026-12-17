@@ -1,17 +1,19 @@
-import { useState } from "react";
 import {
+  MessageCircleText,
   PanelLeftClose,
   PanelLeftOpen,
-  MessageCircleText,
   SquareArrowLeftExit,
 } from "lucide-react";
-import { SidebarNavigation } from "./SidebarNavigation";
+import { useState } from "react";
+
 import { logo, logoYeaHub } from "@/shared/assets";
+import { Button } from "@/shared/ui";
+
 import {
   getSidebarVisibilityClass,
   SIDEBAR_BUTTON_TEXT,
 } from "../lib/sidebarStyle";
-import { Button } from "@/shared/ui";
+import { SidebarNavigation } from "./SidebarNavigation";
 
 export function Sidebar() {
   const [isOpen, setIsOpen] = useState(true);

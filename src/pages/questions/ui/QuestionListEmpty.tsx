@@ -1,5 +1,6 @@
-import { Button } from "@/shared/ui";
 import { useNavigate } from "react-router";
+
+import { Button } from "@/shared/ui";
 
 export function QuestionListEmpty() {
   const navigate = useNavigate();

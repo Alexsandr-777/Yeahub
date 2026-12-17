@@ -1,9 +1,11 @@
 import { useEffect } from "react";
 import { useSearchParams } from "react-router";
-import { useGetQuestionsQuery, QuestionItem } from "@/entities/question";
+
+import { QuestionItem,useGetQuestionsQuery } from "@/entities/question";
 import { LoaderSpinner, Pagination } from "@/shared/ui";
-import { QuestionListError } from "./QuestionListError";
+
 import { QuestionListEmpty } from "./QuestionListEmpty";
+import { QuestionListError } from "./QuestionListError";
 import { RegistrationBanner } from "./RegistrationBanner";
 
 export function QuestionList() {

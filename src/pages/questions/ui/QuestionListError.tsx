@@ -1,5 +1,6 @@
-import { Button } from "@/shared/ui";
 import { Info } from "lucide-react";
+
+import { Button } from "@/shared/ui";
 
 type QuestionListErrorProps = {
   refetch: () => void;

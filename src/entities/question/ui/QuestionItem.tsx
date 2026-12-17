@@ -1,7 +1,9 @@
-import type { QuestionItem } from "../api/types";
-import { useState } from "react";
 import DOMPurify from "dompurify";
+import { useState } from "react";
+
 import { ellipse, vectorDawn } from "@/shared/assets";
+
+import type { QuestionItem } from "../api/types";
 import { QuestionBadge } from "./QuestionBadge";
 import { QuestionPopover } from "./QuestionPopover";
 

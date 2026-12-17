@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router";
+
 import { Button } from "@/shared/ui";
 
 export function RegistrationBanner() {

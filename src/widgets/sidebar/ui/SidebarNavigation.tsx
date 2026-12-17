@@ -1,17 +1,18 @@
+import {
+  Book,
+  ChartPie,
+  CircleQuestionMark,
+  GalleryHorizontal,
+  GraduationCap,
+  House,
+  ListChecks,
+  PlayingCardsFan,
+  SquareMousePointer,
+} from "lucide-react";
+
 import { SidebarGroup } from "./SidebarGroup";
 import { SidebarItem } from "./SidebarItem";
 import { SidebarSingleItem } from "./SidebarSingleItem";
-import {
-  Book,
-  ListChecks,
-  House,
-  ChartPie,
-  GraduationCap,
-  SquareMousePointer,
-  GalleryHorizontal,
-  CircleQuestionMark,
-  PlayingCardsFan,
-} from "lucide-react";
 
 export function SidebarNavigation({ isOpen }: { isOpen: boolean }) {
   return (
