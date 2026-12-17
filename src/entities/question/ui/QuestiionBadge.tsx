@@ -1,8 +1,8 @@
-interface TypeQuestiionBadge {
+interface QuestionBadgeProps {
   label: string;
   value?: number;
 }
-export function QuestiionBadge({ label, value }: TypeQuestiionBadge) {
+export function QuestionBadge({ label, value }: QuestionBadgeProps) {
   return (
     <>
       <div className="flex items-center gap-3 rounded-lg py-1.5 px-2.5 bg-[#F8F8F8] ">

@@ -1,7 +1,7 @@
 import { baseApi } from "@/shared/api/baseApi";
 import type { QuestionsResponse, QuestionParams } from "./types";
 
-export const getQuestionsApi = baseApi.injectEndpoints({
+export const questionsApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     getQuestions: builder.query<QuestionsResponse, QuestionParams>({
       query: (params) => ({
@@ -12,4 +12,4 @@ export const getQuestionsApi = baseApi.injectEndpoints({
     }),
   }),
 });
-export const { useGetQuestionsQuery } = getQuestionsApi;
+export const { useGetQuestionsQuery } = questionsApi;

@@ -14,6 +14,7 @@ export function PaginationButton({
 }: PaginationButtonProps) {
   return (
     <button
+      type="button"
       onClick={onClick}
       className={` inline-flex items-center justify-center
         rounded-lg text-sm text-secondary  cursor-pointer size-6.5

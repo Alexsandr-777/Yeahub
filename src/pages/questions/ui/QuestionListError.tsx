@@ -1,11 +1,11 @@
 import { Button } from "@/shared/ui/button/Button";
 import { Info } from "lucide-react";
 
-type QuestionListError = {
+type QuestionListErrorProps = {
   refetch: () => void;
 };
 
-export function QuestionListError({ refetch }: QuestionListError) {
+export function QuestionListError({ refetch }: QuestionListErrorProps) {
   return (
     <div className="flex w-full  items-center justify-center">
       <div
@@ -16,7 +16,7 @@ export function QuestionListError({ refetch }: QuestionListError) {
           <Info className="size-10" />
         </div>
         <div className="flex flex-col gap-1 items-center justify-center">
-          <p className="font-semibold text-lg">Не удалось загузить данные</p>
+          <p className="font-semibold text-lg">Не удалось загрузить данные</p>
           <p className="text-sm text-muted">Попробуйте повторить попытку</p>
         </div>
 

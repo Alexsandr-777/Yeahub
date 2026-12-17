@@ -1,9 +1,9 @@
 import type { PaginationParams, PaginationItemType } from "../types";
 export const getPaginationItems = ({ page, totalPages }: PaginationParams) => {
   if (totalPages <= 0) return [];
-  const numbersPage: number[] = [];
+  const pageNumbers: number[] = [];
   for (let i = 1; i <= totalPages; i++) {
-    numbersPage.push(i);
+    pageNumbers.push(i);
   }
 
   let start = page <= 3 ? 0 : page - 3;
@@ -12,7 +12,7 @@ export const getPaginationItems = ({ page, totalPages }: PaginationParams) => {
   }
   const end = start + 6;
 
-  const visiblePages = numbersPage.slice(start, end);
+  const visiblePages = pageNumbers.slice(start, end);
 
   const paginationItems: PaginationItemType[] = visiblePages.map((num) => ({
     type: "button",

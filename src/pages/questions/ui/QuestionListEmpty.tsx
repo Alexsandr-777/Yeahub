@@ -9,7 +9,7 @@ export function QuestionListEmpty() {
         className="flex flex-col gap-6 items-center justify-center border border-border p-20 
         rounded-2xl bg-background shadow-(--shadow-card)   "
       >
-        <p className="text-secondary font-semibold">Список вопосов пуст</p>
+        <p className="text-secondary font-semibold">Список вопросов пуст</p>
         <Button
           onClick={() => navigate("/")}
           label="Вернуться на главную"

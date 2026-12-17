@@ -14,8 +14,8 @@ export function Pagination({ page, setPage, total, limit }: PaginationProps) {
 
   if (totalPages <= 1) return null;
   const items = getPaginationItems({ page, totalPages });
-  const handleChangePage = (numPage: number) => {
-    setPage(numPage);
+  const handleChangePage = (pageNumber: number) => {
+    setPage(pageNumber);
   };
 
   return (

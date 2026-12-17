@@ -3,12 +3,18 @@ import { QuestionItem } from "@/entities/question/ui/QuestionItem";
 import { QuestionListError } from "@/pages/questions/ui/QuestionListError";
 import { QuestionListEmpty } from "@/pages/questions/ui/QuestionListEmpty";
 import { RegistrationBanner } from "@/pages/questions/ui/RegistrationBanner";
-import { LoaderSpiner } from "@/shared/ui/loader-spinner/LoaderSpiner";
-import { useEffect, useState } from "react";
+import { LoaderSpiner } from "@/shared/ui/loader-spinner/LoaderSpinner";
 import { Pagination } from "@/shared/ui/pagination/Pagination";
+import { useSearchParams } from "react-router";
+import { useEffect } from "react";
 
 export function QuestionList() {
-  const [page, setPage] = useState(1);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const pageNumber = Number(searchParams.get("page") ?? 1);
+  const page = Number.isInteger(pageNumber) && pageNumber > 0 ? pageNumber : 1;
+  const setPage = (pageNumber: number) => {
+    setSearchParams({ page: String(pageNumber) });
+  };
   const questionsList = useGetQuestionsQuery({
     page: page,
     limit: 10,
