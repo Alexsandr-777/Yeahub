@@ -10,10 +10,11 @@ import { QuestionsPage } from "@/pages/questions";
 import { RegistrationPage } from "@/pages/registration";
 import { ResourcesPage } from "@/pages/resources";
 import { TasksPage } from "@/pages/tasks";
+import { ROUTES } from "@/shared/config";
 
 export const router = createBrowserRouter([
   {
-    path: "/",
+    path: ROUTES.HOME,
     element: <MainLayout />,
     children: [
       {
@@ -21,35 +22,35 @@ export const router = createBrowserRouter([
         element: <HomePage />,
       },
       {
-        path: "questions",
+        path: ROUTES.QUESTION,
         element: <QuestionsPage />,
       },
       {
-        path: "questions/:id",
+        path: ROUTES.QUESTION_DETAILS,
         element: <QuestionDetailPage />,
       },
       {
-        path: "registration",
+        path: ROUTES.REGISTRATION,
         element: <RegistrationPage />,
       },
       {
-        path: "interview",
+        path: ROUTES.INTERVIEW,
         element: <InterviewPage />,
       },
       {
-        path: "tasks",
+        path: ROUTES.TASKS,
         element: <TasksPage />,
       },
       {
-        path: "resources",
+        path: ROUTES.RESOURCES,
         element: <ResourcesPage />,
       },
       {
-        path: "collections",
+        path: ROUTES.COLLECTION,
         element: <CollectionsPage />,
       },
       {
-        path: "analytics",
+        path: ROUTES.ANALYTICS,
         element: <AnalyticsPage />,
       },
     ],

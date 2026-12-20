@@ -6,13 +6,10 @@ import { PaginationButton } from "./PaginationButton";
 type PaginationProps = {
   setPage: (page: number) => void;
   page: number;
-  total: number;
-  limit: number;
+  totalPages: number;
 };
 
-export function Pagination({ page, setPage, total, limit }: PaginationProps) {
-  const totalPages = Math.ceil(total / limit);
-
+export function Pagination({ page, totalPages, setPage }: PaginationProps) {
   if (totalPages <= 1) return null;
   const items = getPaginationItems({ page, totalPages });
   const handleChangePage = (pageNumber: number) => {

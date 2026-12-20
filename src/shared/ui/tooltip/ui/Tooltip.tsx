@@ -1,7 +1,7 @@
 import * as RadixTooltip from "@radix-ui/react-tooltip";
 import { useState } from "react";
 
-import type { TooltipProps } from "./type";
+import type { TooltipProps } from "../model/type/type";
 
 export function Tooltip({ children, label, disable }: TooltipProps) {
   const [open, setOpen] = useState(false);

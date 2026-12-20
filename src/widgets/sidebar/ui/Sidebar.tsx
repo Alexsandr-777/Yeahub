@@ -13,7 +13,7 @@ import {
   getSidebarVisibilityClass,
   SIDEBAR_BUTTON_TEXT,
 } from "../lib/sidebarStyle";
-import { SidebarNavigation } from "./SidebarNavigation";
+import { SidebarNavigation } from "./components/navigation/SidebarNavigation";
 
 export function Sidebar() {
   const [isOpen, setIsOpen] = useState(true);

@@ -1,6 +1,6 @@
 import { baseApi } from "@/shared/api";
 
-import type { QuestionParams,QuestionsResponse } from "./types";
+import type { QuestionParams, QuestionsResponse } from "../model/type/types";
 
 export const questionsApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({

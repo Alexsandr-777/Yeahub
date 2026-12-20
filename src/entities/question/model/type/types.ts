@@ -8,6 +8,7 @@ export type QuestionsResponse = {
 export type QuestionParams = {
   page?: number;
   limit?: number;
+  title?: string;
 };
 
 export type QuestionItem = {

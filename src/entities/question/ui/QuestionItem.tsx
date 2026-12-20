@@ -3,7 +3,7 @@ import { useState } from "react";
 
 import { ellipse, vectorDawn } from "@/shared/assets";
 
-import type { QuestionItem } from "../api/types";
+import type { QuestionItem } from "../model/type/types";
 import { QuestionBadge } from "./QuestionBadge";
 import { QuestionPopover } from "./QuestionPopover";
 

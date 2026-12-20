@@ -1,12 +1,12 @@
 import { useEffect } from "react";
 import { useSearchParams } from "react-router";
 
-import { QuestionItem,useGetQuestionsQuery } from "@/entities/question";
+import { QuestionItem, useGetQuestionsQuery } from "@/entities/question";
 import { LoaderSpinner, Pagination } from "@/shared/ui";
 
-import { QuestionListEmpty } from "./QuestionListEmpty";
-import { QuestionListError } from "./QuestionListError";
-import { RegistrationBanner } from "./RegistrationBanner";
+import { QuestionListEmpty } from "./questionsStatus/QuestionListEmpty";
+import { QuestionListError } from "./questionsStatus/QuestionListError";
+import { RegistrationBanner } from "./registrationBanner/RegistrationBanner";
 
 export function QuestionList() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -21,8 +21,15 @@ export function QuestionList() {
   });
   const limit = questionsList.data?.limit ?? 10;
   const total = questionsList.data?.total ?? 0;
+  const totalPages = Math.ceil(total / limit);
   const questions = questionsList.data?.data;
   const { isFetching, currentData } = questionsList;
+
+  useEffect(() => {
+    if (!isFetching && currentData && totalPages > 0 && page > totalPages) {
+      setSearchParams({ page: "1" }, { replace: true });
+    }
+  }, [isFetching, currentData, totalPages, page, setSearchParams]);
 
   useEffect(() => {
     if (!isFetching && currentData) {
@@ -55,7 +62,7 @@ export function QuestionList() {
           </li>
         ))}
       </ul>
-      <Pagination page={page} total={total} limit={limit} setPage={setPage} />
+      <Pagination page={page} totalPages={totalPages} setPage={setPage} />
       <RegistrationBanner />
     </div>
   );

@@ -6,8 +6,8 @@ import {
   getSidebarVisibilityClass,
   SIDEBAR_ICON_CLASS,
   SIDEBAR_TEXT_CLASS,
-} from "../lib/sidebarStyle";
-import type { SidebarItemProps } from "../model/type";
+} from "../../../lib/sidebarStyle";
+import type { SidebarItemProps } from "../../../model/type/type";
 
 export function SidebarItem({
   icon: Icon,
@@ -19,12 +19,10 @@ export function SidebarItem({
     <Tooltip label={label} disable={isOpen}>
       <NavLink
         to={to}
-        className={
-          `w-full ${isOpen ? "pr-6 pl-4" : "px-0"} py-3
+        className={`w-full ${isOpen ? "pr-6 pl-4" : "px-0"} py-3
           transition-[padding] duration-350 rounded-xl
           [&.active]:bg-purple
-          [&.active]:hover:bg-purple`
-        }
+          [&.active]:hover:bg-purple`}
       >
         <div className="flex gap-2.5 overflow-hidden items-center  ">
           <Icon className={SIDEBAR_ICON_CLASS} />
@@ -36,6 +34,6 @@ export function SidebarItem({
           </span>
         </div>
       </NavLink>
-     </Tooltip>
+    </Tooltip>
   );
 }

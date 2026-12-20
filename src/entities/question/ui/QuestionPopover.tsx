@@ -29,7 +29,7 @@ export function QuestionPopover({ id }: { id: number }) {
           className="z-10 bg-white rounded-[20px] border border-border p-1.5
           shadow-[0_4px_10px_0_#6A6376] flex flex-col gap-1.5
           *:rounded-xl *:py-1.5 *:px-5 *:hover:bg-background *:hover:text-primary *:flex  *:items-center *:gap-4
-          *:data-disabled:opacity-50 *:data-disabled: pointer-events-none *:font-normal *:text-sm
+          *:data-disabled:opacity-50 *:data-disabled:pointer-events-none *:font-normal *:text-sm
           *:leading-ui 
           [&_svg]:size-5 [&_svg]:stroke-1.5
           "

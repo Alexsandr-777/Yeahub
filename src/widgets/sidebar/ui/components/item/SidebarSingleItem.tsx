@@ -6,8 +6,8 @@ import {
   getSidebarVisibilityClass,
   SIDEBAR_ICON_CLASS,
   SIDEBAR_TEXT_CLASS,
-} from "../lib/sidebarStyle";
-import type { SidebarItemProps } from "../model/type";
+} from "../../../lib/sidebarStyle";
+import type { SidebarItemProps } from "../../../model/type/type";
 
 export function SidebarSingleItem({
   icon: Icon,
@@ -21,7 +21,7 @@ export function SidebarSingleItem({
         to={to}
         className={`py-2.5 px-3  rounded-xl overflow-hidden
         [&.active]:bg-purple
-        [&.active]:hover: bg-purple
+        [&.active]:hover:bg-purple
         `}
       >
         <div className="flex items-center gap-2">
