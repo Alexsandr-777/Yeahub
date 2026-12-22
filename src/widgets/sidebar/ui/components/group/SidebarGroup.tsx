@@ -7,8 +7,8 @@ import {
   getSidebarVisibilityClass,
   SIDEBAR_ICON_CLASS,
   SIDEBAR_TEXT_CLASS,
-} from "../lib/sidebarStyle";
-import type { SidebarGroupProps } from "../model/type";
+} from "../../../lib/sidebarStyle";
+import type { SidebarGroupProps } from "../../../model/type/type";
 
 export function SidebarGroup({
   label,

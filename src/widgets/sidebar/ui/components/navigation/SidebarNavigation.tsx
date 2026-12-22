@@ -13,12 +13,14 @@ export function SidebarNavigation({ isOpen }: { isOpen: boolean }) {
             if (item.items) {
               return (
                 <SidebarGroup
+                  key={item.id}
                   label={item.label}
                   icon={item.icon}
                   isOpen={isOpen}
                 >
                   {item.items.map((child) => (
                     <SidebarItem
+                      key={child.to}
                       icon={child.icon}
                       label={child.label}
                       isOpen={isOpen}
@@ -28,13 +30,15 @@ export function SidebarNavigation({ isOpen }: { isOpen: boolean }) {
                 </SidebarGroup>
               );
             } else {
-              <SidebarSingleItem
-                key={item.id}
-                icon={item.icon}
-                label={item.label}
-                isOpen={isOpen}
-                to={item.to}
-              />;
+              return (
+                <SidebarSingleItem
+                  key={item.id}
+                  icon={item.icon}
+                  label={item.label}
+                  isOpen={isOpen}
+                  to={item.to}
+                />
+              );
             }
           })}
         </ol>

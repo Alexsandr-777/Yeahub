@@ -1,41 +1,33 @@
 import { useEffect } from "react";
-import { useSearchParams } from "react-router";
 
 import { QuestionItem, useGetQuestionsQuery } from "@/entities/question";
 import { LoaderSpinner, Pagination } from "@/shared/ui";
+import { usePaginationValidation } from "@/widgets/questions/model/hooks/usePaginationValidation";
+import { useSearchPageParams } from "@/widgets/questions/model/hooks/useSearchPageParams";
 
 import { QuestionListEmpty } from "./questionsStatus/QuestionListEmpty";
 import { QuestionListError } from "./questionsStatus/QuestionListError";
 import { RegistrationBanner } from "./registrationBanner/RegistrationBanner";
 
 export function QuestionList() {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const pageNumber = Number(searchParams.get("page") ?? 1);
-  const page = Number.isInteger(pageNumber) && pageNumber > 0 ? pageNumber : 1;
-  const setPage = (pageNumber: number) => {
-    setSearchParams({ page: String(pageNumber) });
-  };
+  const { page, setPage } = useSearchPageParams();
   const questionsList = useGetQuestionsQuery({
     page: page,
     limit: 10,
   });
-  const limit = questionsList.data?.limit ?? 10;
-  const total = questionsList.data?.total ?? 0;
-  const totalPages = Math.ceil(total / limit);
   const questions = questionsList.data?.data;
   const { isFetching, currentData } = questionsList;
-
-  useEffect(() => {
-    if (!isFetching && currentData && totalPages > 0 && page > totalPages) {
-      setSearchParams({ page: "1" }, { replace: true });
-    }
-  }, [isFetching, currentData, totalPages, page, setSearchParams]);
+  const { totalPages } = usePaginationValidation({
+    questionsList,
+    page,
+    setPage,
+  });
 
   useEffect(() => {
     if (!isFetching && currentData) {
       window.scrollTo({
         top: 0,
-        behavior: "instant",
+        behavior: "smooth",
       });
     }
   }, [isFetching, currentData, page]);

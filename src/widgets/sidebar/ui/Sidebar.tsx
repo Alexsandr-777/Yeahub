@@ -34,7 +34,7 @@ export function Sidebar() {
     >
       <div className=" mx-auto flex flex-col px-4 h-full ">
         <div
-          className="flex items-center py-[18px] justify-between border-b border-border mb-10
+          className="flex items-center py-4.5 justify-between border-b border-border mb-10
         -mx-4 px-4 relative "
         >
           <div className="flex gap-2 items-center">
@@ -61,7 +61,7 @@ export function Sidebar() {
         </div>
         <SidebarNavigation isOpen={isOpen} />
 
-        <div className={`shrink-0 flex flex-col gap-2 mt-[50px] `}>
+        <div className={`shrink-0 flex flex-col gap-2 mt-12.5 `}>
           <Button
             label="Поддержка"
             icon={MessageCircleText}
