@@ -1,10 +1,9 @@
-import { useEffect } from "react";
-
 import { QuestionItem, useGetQuestionsQuery } from "@/entities/question";
+import { useSearchPageParams } from "@/shared/model";
+import { useScrollToWindow } from "@/shared/model";
 import { LoaderSpinner, Pagination } from "@/shared/ui";
-import { usePaginationValidation } from "@/widgets/questions/model/hooks/usePaginationValidation";
-import { useSearchPageParams } from "@/widgets/questions/model/hooks/useSearchPageParams";
 
+import { usePaginationValidation } from "../model/hooks/usePaginationValidation";
 import { QuestionListEmpty } from "./questionsStatus/QuestionListEmpty";
 import { QuestionListError } from "./questionsStatus/QuestionListError";
 import { RegistrationBanner } from "./registrationBanner/RegistrationBanner";
@@ -16,21 +15,14 @@ export function QuestionList() {
     limit: 10,
   });
   const questions = questionsList.data?.data;
-  const { isFetching, currentData } = questionsList;
+
   const { totalPages } = usePaginationValidation({
     questionsList,
     page,
     setPage,
   });
 
-  useEffect(() => {
-    if (!isFetching && currentData) {
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth",
-      });
-    }
-  }, [isFetching, currentData, page]);
+  useScrollToWindow({ questionsList, page });
 
   if (questionsList.isLoading)
     return (
