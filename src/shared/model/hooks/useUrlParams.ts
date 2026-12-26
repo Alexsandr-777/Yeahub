@@ -32,7 +32,12 @@ export function useUrlParams() {
     setSearchParams(
       (prev) => {
         const searchParam = new URLSearchParams(prev);
-        searchParam.set("search", valueInput);
+        if (valueInput.trim() === "") {
+          searchParam.delete("search");
+        } else {
+          searchParam.set("search", valueInput);
+        }
+        
         searchParam.set("page", "1");
         return searchParam;
       },

@@ -1,8 +1,6 @@
 import { QuestionItem, useGetQuestionsQuery } from "@/entities/question";
-import { useScrollToTop } from "@/shared/model";
-import { useUrlParams } from "@/shared/model";
-import { useDebounce } from "@/shared/model/hooks/useDebounce";
-import { LoaderSpinner, Pagination } from "@/shared/ui";
+import { useDebounce, useScrollToTop, useUrlParams } from "@/shared/model";
+import { LoaderState, Pagination } from "@/shared/ui";
 
 import { usePaginationValidation } from "../model/hooks/usePaginationValidation";
 import { QuestionListEmpty } from "./questionsStatus/QuestionListEmpty";
@@ -12,13 +10,19 @@ import { RegistrationBanner } from "./registrationBanner/RegistrationBanner";
 export function QuestionList() {
   const { page, setPage, search } = useUrlParams();
   const debounceValue = useDebounce(search.trim(), 300);
-  const questionsList = useGetQuestionsQuery({
-    page,
-    limit: 10,
-    title: debounceValue,
-  });
-  const { isFetching, currentData } = questionsList;
-  const questions = questionsList.data?.data;
+  const isSearchPending = search.trim() !== debounceValue;
+  const questionsList = useGetQuestionsQuery(
+    {
+      page,
+      limit: 10,
+      title: debounceValue,
+    },
+    {
+      skip: isSearchPending,
+    },
+  );
+  const { data, isFetching, currentData, error, refetch } = questionsList;
+  const questions = data?.data;
   const { totalPages } = usePaginationValidation({
     questionsList,
     page,
@@ -28,21 +32,9 @@ export function QuestionList() {
   const isReady = !isFetching && Boolean(currentData);
   useScrollToTop({ isReady, page });
 
-  if (questionsList.isLoading)
-    return (
-      <div className="flex items-center justify-center w-full h-100">
-        <LoaderSpinner />
-      </div>
-    );
-  if (questionsList.error)
-    return <QuestionListError refetch={questionsList.refetch} />;
-
-  if (!questions?.length) {
-    if (search.trim() !== debounceValue || isFetching) {
-      return <LoaderSpinner />;
-    }
-    return <QuestionListEmpty search={search} />;
-  }
+  if (isFetching || isSearchPending) return <LoaderState />;
+  if (error) return <QuestionListError refetch={refetch} />;
+  if (!questions?.length) return <QuestionListEmpty search={search} />;
 
   return (
     <div className="flex flex-col gap-10 mb-[130px] bg-[#FFFFFF] pt-6 px-5 pb-10 rounded-main  ">

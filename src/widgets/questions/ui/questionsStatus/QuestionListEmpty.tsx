@@ -15,8 +15,10 @@ export function QuestionListEmpty({ search }: { search: string }) {
         {search ? (
           <>
             <p className="text-secondary font-semibold">
-              `К сожалению, по запросу {search} ничего не найдено. Попробуйте
-              изменить запрос или воспользуйтесь нашими категориями.`
+              К сожалению, по запросу{" "}
+              <span className="italic text-primary">{search}</span> ничего не
+              найдено. Попробуйте изменить запрос или воспользуйтесь нашими
+              категориями.
             </p>
             <Button
               onClick={() => deleteParams("search")}
@@ -26,9 +28,7 @@ export function QuestionListEmpty({ search }: { search: string }) {
           </>
         ) : (
           <>
-            <p className="text-secondary font-semibold">
-              "Список вопросов пуст"
-            </p>
+            <p className="text-secondary font-semibold">Список вопросов пуст</p>
             <Button
               onClick={() => navigate("/")}
               label="Вернуться на главную"
