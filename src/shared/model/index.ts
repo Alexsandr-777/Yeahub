@@ -1,2 +1,2 @@
-export { useSearchPageParams } from "./hooks/useSearchPageParams";
-export { useScrollToWindow } from "./hooks/useScrollToWindow";
+export { useUrlParams } from "./hooks/useUrlParams";
+export { useScrollToTop } from "./hooks/useScrollToTop";

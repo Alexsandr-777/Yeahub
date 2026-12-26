@@ -21,4 +21,7 @@
 
   /* Тень*/
   --shadow-card: 0 4px 10px 0 rgba(106, 99, 118, 0.3);
+
+  /* Радиус */
+  --radius-main: 24px
 }

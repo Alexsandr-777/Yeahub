@@ -35,7 +35,7 @@ export function Sidebar() {
       <div className=" mx-auto flex flex-col px-4 h-full ">
         <div
           className="flex items-center py-4.5 justify-between border-b border-border mb-10
-        -mx-4 px-4 relative "
+          -mx-4 px-4 relative "
         >
           <div className="flex gap-2 items-center">
             <img src={logo} alt="Yeahub-Icon" className="w-7.5 h-7.5" />
