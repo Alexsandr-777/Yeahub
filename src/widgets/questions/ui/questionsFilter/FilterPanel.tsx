@@ -1,5 +1,5 @@
-import { SearchInput } from "@/shared/ui/search-Input";
-import { useSearchInput } from "@/shared/ui/search-Input/model/hooks/useSearchInput";
+import { useSearchInput } from "@/features/question-search";
+import { SearchInput } from "@/shared/ui";
 
 export function FilterPanel() {
   const { search, onChange } = useSearchInput();

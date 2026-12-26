@@ -1,3 +1,6 @@
+// TODO: добавить проверку на некорректный page в URL ( page=qwerer)
+// Сейчас используется page=1 но сам URL не исправляется
+
 import { useSearchParams } from "react-router";
 
 export function useUrlParams() {
@@ -37,7 +40,7 @@ export function useUrlParams() {
         } else {
           searchParam.set("search", valueInput);
         }
-        
+
         searchParam.set("page", "1");
         return searchParam;
       },
