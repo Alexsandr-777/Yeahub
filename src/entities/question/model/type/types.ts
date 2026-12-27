@@ -9,6 +9,8 @@ export type QuestionParams = {
   page?: number;
   limit?: number;
   title?: string;
+  skills?: string[];
+  skillFilterMode?: "ALL" | "ANY";
 };
 
 export type QuestionItem = {
@@ -48,3 +50,4 @@ interface AuthorQuestion {
   id: string;
   username: string;
 }
+
