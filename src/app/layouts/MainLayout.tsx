@@ -1,3 +1,5 @@
+//TODO : в shred https://fsd.how/docs/guides/examples/page-layout/
+
 import { Outlet } from "react-router";
 import { ScrollRestoration } from "react-router";
 

@@ -1,3 +1,5 @@
+//TODO: добавить константу значения - 6 и тд
+
 import type { PaginationItemType, PaginationParams } from "../model/type/types";
 export const getPaginationItems = ({ page, totalPages }: PaginationParams) => {
   if (totalPages <= 0) return [];

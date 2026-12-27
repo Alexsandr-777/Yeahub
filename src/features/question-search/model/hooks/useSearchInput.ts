@@ -1,3 +1,5 @@
+//TOTDO: перенксти в shared
+
 import { useUrlParams } from "@/shared/model/hooks/useUrlParams";
 
 export function useSearchInput() {
