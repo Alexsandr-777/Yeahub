@@ -1,5 +1,7 @@
 // TODO: добавить проверку на некорректный page в URL ( page=qwerer)
 // Сейчас используется page=1 но сам URL не исправляется
+//подумать над переносом в фичи
+
 
 import { useSearchParams } from "react-router";
 
@@ -8,7 +10,8 @@ export function useUrlParams() {
   const pageNumber = Number(searchParams.get("page") ?? 1);
   const page = Number.isInteger(pageNumber) && pageNumber > 0 ? pageNumber : 1;
   const search = searchParams.get("search") ?? "";
-    const skills = searchParams.getAll("skills") ?? "";
+  const skills = searchParams.getAll("skills") ?? "";
+  const complexity = searchParams.getAll("complexity") ?? ''
 
     const setPage = (pageNumber: number, replace = false) => {
       setSearchParams(
@@ -48,11 +51,11 @@ export function useUrlParams() {
         { replace: replace, preventScrollReset: true },
       );
     };
-    const setFilterCategories = (id: string, replace = false) => {
+    const toggleSkillFilter = (id: string, replace = false) => {
       setSearchParams(
         (prev) => {
           const searchParam = new URLSearchParams(prev);
-          const currentSkills = searchParams.getAll("skills");
+          const currentSkills = searchParam.getAll("skills");
           if (!id) {
             searchParam.delete("skills");
           } else {
@@ -70,6 +73,33 @@ export function useUrlParams() {
       );
     };
 
+    const toggleComplexityFilter = (id: string, values: number[], replace= false) => {
+      setSearchParams((prev) => {
+      const searchParam = new URLSearchParams(prev)
+      const currentComplexity = searchParam.getAll("comlexity")
+      const isSelected = values.every((number) => currentComplexity.includes(String(number)))
+      const deleteRange = () => {
+        for(const num of values){
+          searchParam.delete("comlexity",String(num))
+        }
+      } 
+      const addRange = () => values.forEach((num) => searchParam.append("comlexity", String(num)))
+      if(!id){
+        searchParam.delete("comlexity")
+      }else {
+        if(isSelected) {
+          deleteRange()
+        }else{
+          addRange()
+        }
+      }
+      searchParam.set("page", "1")
+      return searchParam
+    },
+    {replace: replace, preventScrollReset: true}
+  )
+    }
+
     return {
       page,
       setPage,
@@ -77,6 +107,8 @@ export function useUrlParams() {
       search,
       setSearch,
       skills,
-      setFilterCategories,
+      toggleSkillFilter,
+      complexity,
+      toggleComplexityFilter
     };
 }

@@ -1,6 +1,6 @@
 import { useSearchInput } from "@/features/question-search";
 import { SearchInput } from "@/shared/ui";
-import { CategoryFilter } from "@/widgets/questions/ui/questionsFilter/components/category-filter/ui/CategoryFilter";
+import { CategoryFilter } from "@/widgets/questions/ui/questionsFilter/components/ui/CategoryFilter";
 
 export function FilterPanel() {
   const { search, onChange } = useSearchInput();

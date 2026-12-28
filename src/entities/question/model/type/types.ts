@@ -11,6 +11,7 @@ export type QuestionParams = {
   title?: string;
   skills?: string[];
   skillFilterMode?: "ALL" | "ANY";
+  complexity?: number[];
 };
 
 export type QuestionItem = {

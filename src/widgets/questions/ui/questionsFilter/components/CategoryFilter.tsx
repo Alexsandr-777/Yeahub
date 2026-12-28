@@ -7,7 +7,7 @@ const VISIBLE_CATEGORIES = 7;
 
 export function CategoryFilter() {
   const [isShowAll, setIsShowAll] = useState(false);
-  const { skills, setFilterCategories } = useUrlParams();
+  const { skills, toggleSkillFilter } = useUrlParams();
   const responseSkils = useGetSkillsQuery({
     page: 1,
     limit: 15,
@@ -35,7 +35,7 @@ export function CategoryFilter() {
           <FilterOptionButton
             key={category.id}
             isSelected={skills.includes(String(category.id))}
-            onClick={() => setFilterCategories(String(category.id))}
+            onClick={() => toggleSkillFilter(String(category.id))}
           >
             {String(category.title)}
           </FilterOptionButton>

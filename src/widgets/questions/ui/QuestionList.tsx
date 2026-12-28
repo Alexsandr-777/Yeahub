@@ -8,7 +8,7 @@ import { QuestionListError } from "./questionsStatus/QuestionListError";
 import { RegistrationBanner } from "./registrationBanner/RegistrationBanner";
 
 export function QuestionList() {
-  const { page, setPage, search, skills } = useUrlParams();
+  const { page, setPage, search, skills, complexity } = useUrlParams();
   const debounceValue = useDebounce(search.trim(), 300);
   const isSearchPending = search.trim() !== debounceValue;
   const questionsList = useGetQuestionsQuery(
@@ -18,6 +18,7 @@ export function QuestionList() {
       title: debounceValue,
       skills: skills.length > 0 ? skills : undefined,
       skillFilterMode: "ANY",
+      complexity: complexity.length > 0 ? complexity.map(Number) : undefined,
     },
     {
       skip: isSearchPending,
